@@ -1,5 +1,7 @@
 import builder.*;
 import chain.Service;
+import proxy.LogProxy;
+import proxy.WalletResource;
 import strategy.*;
 import java.util.List;
 
@@ -17,6 +19,6 @@ void main() {
             .setBody("Текст письма")
             .build();
     // Прокси
-
+    new LogProxy(new WalletResource()).callApi();
 
 }
