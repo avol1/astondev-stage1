@@ -1,5 +1,8 @@
 import builder.*;
 import chain.Service;
+import decorator.CacheDecorator;
+import decorator.DataSourceDecorator;
+import decorator.FileDataSource;
 import proxy.LogProxy;
 import proxy.WalletResource;
 import strategy.*;
@@ -20,5 +23,8 @@ void main() {
             .build();
     // Прокси
     new LogProxy(new WalletResource()).callApi();
-
+    // Декоратор
+    DataSourceDecorator decorator = new CacheDecorator(new FileDataSource("text.txt"));
+    decorator.writeData("test");
+    System.out.println(decorator.readData());
 }
