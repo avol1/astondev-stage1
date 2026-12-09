@@ -1,14 +1,22 @@
+import builder.*;
 import chain.Service;
 import strategy.*;
 import java.util.List;
 
 void main() {
-//  Стратегия
+    // Стратегия
     List<Printable> strategy = List.of(new Word(), new Excel(), new PDF());
     strategy.forEach(Printable::Print);
-//  Цепочка обязанностей
+    // Цепочка обязанностей
     new Service(() -> System.out.println("Что-то делает"),
             new Service(() -> System.out.println("Еще что-то делает"),
                     new Service(() -> System.out.println("Последний раз что-то делает")))).execute();
+    // Билдер
+    Mail mail = new Mail.MailBuilder("me@mail.ru", List.of("user1@mail.ru", "user2@mail.ru"))
+            .setSubject("Привет")
+            .setBody("Текст письма")
+            .build();
+    // Прокси
+
 
 }
