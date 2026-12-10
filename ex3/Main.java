@@ -1,23 +1,26 @@
 import adapter.*;
 import builder.*;
-import chain.Service;
-import decorator.CacheDecorator;
-import decorator.DataSourceDecorator;
-import decorator.FileDataSource;
-import proxy.LogProxy;
-import proxy.WalletResource;
+import chain.*;
+import decorator.*;
+import proxy.*;
 import strategy.*;
 import java.util.List;
 
 void main() {
     // Стратегия
-    List<Printable> strategy = List.of(new Word(), new Excel(), new PDF());
-    strategy.forEach(Printable::Print);
+    DocumentPrinter printer = new DocumentPrinter(new Word());
+    printer.printDocument();
+
+    printer.setStrategy(new Excel());
+    printer.printDocument();
+
+    printer.setStrategy(new PDF());
+    printer.printDocument();
 
     // Цепочка обязанностей
-    new Service(() -> System.out.println("Что-то делает"),
-            new Service(() -> System.out.println("Еще что-то делает"),
-                    new Service(() -> System.out.println("Последний раз что-то делает")))).execute();
+    Handler chain = new ValidationHandler();
+    chain.setNext(new AuthHandler());
+    chain.handle("POST");
 
     // Билдер
     Mail mail = new Mail.MailBuilder("me@mail.ru", List.of("user1@mail.ru", "user2@mail.ru"))
@@ -26,7 +29,7 @@ void main() {
             .build();
 
     // Прокси
-    new LogProxy(new WalletResource()).callApi();
+    new LogWalletProxy().callApi();
 
     // Декоратор
     DataSourceDecorator decorator = new CacheDecorator(new FileDataSource("text.txt"));
@@ -39,5 +42,4 @@ void main() {
 
     Notifier notifier = new Notifier();
     notifier.notify(adapter.getJsonData());
-
 }

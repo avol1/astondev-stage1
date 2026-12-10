@@ -1,8 +1,8 @@
 package strategy;
 
-public class Excel implements Printable{
+public class Excel implements Printable {
     @Override
-    public void Print() {
+    public void print() {
         System.out.println("Вывод в формате Excel");
     }
 }

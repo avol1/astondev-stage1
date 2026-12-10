@@ -1,8 +1,8 @@
 package strategy;
 
-public class Word implements Printable{
+public class Word implements Printable {
     @Override
-    public void Print() {
+    public void print() {
         System.out.println("Вывод в формате Word");
     }
 }
